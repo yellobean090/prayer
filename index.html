@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jewellery Making Webinar — Prayer Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --rose:       #C0445A;
+  --rose-deep:  #8B2A3A;
+  --rose-soft:  #F2C4CE;
+  --rose-pale:  #FDF0F3;
+  --gold:       #C9952A;
+  --gold-light: #E8C06A;
+  --gold-pale:  #FBF3E2;
+  --cream:      #FEF9F4;
+  --text:       #2A1520;
+  --text-soft:  #7A5560;
+  --border:     #F0D8DE;
+  --white:      #FFFFFF;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ─── DECORATIVE BG PATTERN ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(192,68,90,0.06) 0%, transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(201,149,42,0.07) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(192,68,90,0.03) 0%, transparent 60%);
+}
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(254,249,244,0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 62px;
+}
+.nav-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+  letter-spacing: 0.04em;
+}
+.nav-brand span { color: var(--gold); }
+.nav-pill {
+  background: var(--rose);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 0.4rem 1.1rem;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.nav-pill:hover { background: var(--rose-deep); }
+
+/* ─── HERO ─── */
+.hero {
+  padding: 72px 5% 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '💎';
+  position: absolute;
+  font-size: 18rem;
+  opacity: 0.04;
+  top: -2rem; right: -3rem;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.presenter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--gold-pale);
+  border: 1px solid var(--gold-light);
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.5s ease both;
+}
+.presenter-badge::before { content: '✨'; }
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--rose-deep);
+  margin-bottom: 0.5rem;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-tagline {
+  font-size: 1.05rem;
+  color: var(--text-soft);
+  font-weight: 300;
+  line-height: 1.7;
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+/* ─── URGENCY STRIP ─── */
+.urgency-strip {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+.urgency-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  box-shadow: 0 2px 12px rgba(192,68,90,0.07);
+}
+.urgency-chip .icon { font-size: 1rem; }
+.urgency-chip strong { color: var(--rose); }
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 1rem 2.25rem;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 8px 28px rgba(192,68,90,0.35);
+  transition: all 0.25s;
+  animation: fadeUp 0.6s 0.35s ease both;
+}
+.hero-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px rgba(192,68,90,0.4);
+}
+.hero-price-note {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  margin-top: 0.75rem;
+  animation: fadeUp 0.6s 0.45s ease both;
+}
+.hero-price-note strong { color: var(--rose); font-size: 1rem; }
+
+/* ─── SECTION SHARED ─── */
+.section-wrap { padding: 72px 5%; }
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex; align-items: center; gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+.section-label::before { content: ''; display: block; width: 20px; height: 1.5px; background: var(--gold); }
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--rose-deep);
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+.section-desc {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  max-width: 500px;
+}
+
+/* ─── LEARN SECTION ─── */
+.learn { background: #fff; }
+.learn-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  align-items: center;
+}
+.learn-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.learn-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--rose-pale);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  transition: all 0.25s;
+}
+.learn-card:hover {
+  border-color: var(--rose-soft);
+  box-shadow: 0 6px 20px rgba(192,68,90,0.1);
+  transform: translateX(4px);
+}
+.learn-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: #fff;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  box-shadow: 0 2px 8px rgba(192,68,90,0.1);
+}
+.learn-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--rose-deep);
+}
+.learn-sub {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  margin-top: 0.1rem;
+}
+
+/* ─── BONUS ─── */
+.bonus-section { background: var(--cream); }
+.bonus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+.bonus-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.bonus-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rose-soft), var(--gold-light));
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.bonus-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(192,68,90,0.1); }
+.bonus-card:hover::before { transform: scaleX(1); }
+.bonus-emoji { font-size: 2.2rem; margin-bottom: 0.75rem; display: block; }
+.bonus-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+  margin-bottom: 0.4rem;
+}
+.bonus-desc { font-size: 0.82rem; color: var(--text-soft); line-height: 1.65; }
+
+/* ─── PRICE SECTION ─── */
+.price-section {
+  background: linear-gradient(135deg, var(--rose-deep) 0%, #5A1525 100%);
+  padding: 72px 5%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.price-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,149,42,0.1), transparent);
+}
+.price-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.price-box {
+  display: inline-block;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 24px;
+  padding: 3rem 4rem;
+  position: relative;
+  margin-bottom: 2rem;
+}
+.price-original {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.45);
+  text-decoration: line-through;
+  margin-bottom: 0.25rem;
+}
+.price-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.price-amount sup { font-size: 2rem; vertical-align: top; margin-top: 0.5rem; }
+.price-seats {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.6);
+  margin-top: 0.75rem;
+  letter-spacing: 0.06em;
+}
+.price-seats strong { color: #fff; }
+.price-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--gold);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 8px 28px rgba(201,149,42,0.4);
+  transition: all 0.25s;
+  position: relative;
+}
+.price-cta:hover { transform: translateY(-3px); background: var(--gold-light); }
+.price-time {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.55);
+  position: relative;
+}
+.price-time strong { color: var(--gold-light); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--text);
+  color: rgba(255,255,255,0.4);
+  padding: 2.5rem 5%;
+  text-align: center;
+  font-size: 0.8rem;
+}
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.4rem;
+}
+.footer-brand span { color: var(--gold-light); }
+
+/* ─── FLOATING WHATSAPP ─── */
+.wa-float {
+  position: fixed;
+  bottom: 1.5rem; right: 1.5rem;
+  z-index: 200;
+  width: 56px; height: 56px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+  text-decoration: none;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.5); }
+  50% { box-shadow: 0 6px 36px rgba(37,211,102,0.75); }
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── MOBILE ─── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--rose-deep); border-radius: 2px;
+  transition: all 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 62px; left: 0; right: 0;
+  background: rgba(254,249,244,0.97);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 1.25rem 5% 1.75rem;
+  z-index: 99;
+  flex-direction: column;
+  opacity: 0; transform: translateY(-8px);
+  transition: all 0.3s;
+  pointer-events: none;
+}
+.mobile-menu.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+.mobile-menu a {
+  display: block;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 1rem; font-weight: 500;
+  color: var(--text); text-decoration: none;
+}
+.mobile-menu .m-cta {
+  margin-top: 1rem;
+  background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+  color: #fff; text-align: center;
+  padding: 0.9rem; border-radius: 50px;
+  font-weight: 600; border-bottom: none;
+}
+.sticky-wa {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
+  background: #25D366;
+  padding: 0.85rem 5%;
+}
+.sticky-wa a {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0.6rem; color: #fff; text-decoration: none;
+  font-weight: 700; font-size: 1rem;
+}
+
+@media (max-width: 860px) {
+  .nav-pill { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu { display: flex; }
+
+  .hero { padding: 60px 5% 60px; }
+  .hero::after { font-size: 10rem; opacity: 0.03; }
+
+  .learn-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+
+  .bonus-grid { grid-template-columns: 1fr 1fr; }
+
+  .price-box { padding: 2rem 2.5rem; }
+  .price-amount { font-size: 4rem; }
+
+  .section-wrap { padding: 56px 5%; }
+
+  .wa-float { display: none; }
+  .sticky-wa { display: block; }
+
+  footer { padding-bottom: 72px; }
+}
+
+@media (max-width: 520px) {
+  .urgency-strip { gap: 0.6rem; }
+  .urgency-chip { font-size: 0.78rem; padding: 0.4rem 0.85rem; }
+
+  .bonus-grid { grid-template-columns: 1fr; }
+
+  .price-box { padding: 1.75rem; }
+  .price-amount { font-size: 3.5rem; }
+
+  .section-wrap { padding: 48px 4%; }
+  .hero { padding: 56px 4% 56px; }
+  nav { padding: 0 4%; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Prayer <span>Foundation</span></div>
+  <a href="#join" class="nav-pill">Join for ₹9 →</a>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#learn" class="menu-link">What You'll Learn</a>
+  <a href="#bonus" class="menu-link">Bonuses</a>
+  <a href="#join" class="menu-link">Pricing</a>
+  <a href="#join" class="m-cta menu-link">💎 Join Webinar for ₹9</a>
+</div>
+
+<!-- STICKY WA BAR -->
+<div class="sticky-wa">
+  <a href="https://wa.me/?text=I+want+to+join+the+Jewellery+Making+Webinar">
+    <span>💬</span>
+    <span>Join WhatsApp Group — ₹9 Only</span>
+  </a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="presenter-badge">Prayer Foundation Presents</div>
+  <h1 class="hero-title">
+    Jewellery<br>
+    <em>Making</em> Webinar
+  </h1>
+  <p class="hero-tagline">
+    Learn 5 stunning jewellery styles in just one webinar — from cloth & resin to bridal occasion pieces. Perfect for beginners and hobbyists.
+  </p>
+
+  <div class="urgency-strip">
+    <div class="urgency-chip"><span class="icon">⏰</span> <span>Sunday, <strong>3 PM</strong></span></div>
+    <div class="urgency-chip"><span class="icon">👥</span> <span>Only <strong>11 Seats</strong> Left</span></div>
+    <div class="urgency-chip"><span class="icon">💰</span> <span>Just <strong>₹9 Only</strong></span></div>
+  </div>
+
+  <a href="#join" class="hero-cta">💎 Reserve My Seat Now</a>
+  <p class="hero-price-note">Limited seats · Only <strong>₹9</strong> · Sunday 3 PM</p>
+</section>
+
+<!-- LEARN SECTION -->
+<section class="learn section-wrap" id="learn">
+  <div class="learn-inner">
+    <div class="reveal">
+      <div class="section-label">Curriculum</div>
+      <h2 class="section-title">5 Styles.<br>One Webinar.</h2>
+      <p class="section-desc">You'll walk away knowing how to create beautiful pieces across five different jewellery-making techniques — taught live, step by step.</p>
+    </div>
+    <div class="learn-cards reveal">
+      <div class="learn-card">
+        <div class="learn-icon">🧵</div>
+        <div>
+          <div class="learn-name">Cloth Jewellery Making</div>
+          <div class="learn-sub">Fabric-based earrings, necklaces & more</div>
+        </div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">🔮</div>
+        <div>
+          <div class="learn-name">Resin Jewellery Basics</div>
+          <div class="learn-sub">Create glossy, crystal-clear resin pieces</div>
+        </div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">🌡️</div>
+        <div>
+          <div class="learn-name">Shrink Jewellery Making</div>
+          <div class="learn-sub">Shrink plastic art into wearable jewellery</div>
+        </div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">💅</div>
+        <div>
+          <div class="learn-name">Nail Polish Jewellery</div>
+          <div class="learn-sub">Turn nail polish into gorgeous accessories</div>
+        </div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">🌸</div>
+        <div>
+          <div class="learn-name">Occasion Jewellery</div>
+          <div class="learn-sub">Baby Shower, Haldi & Mehndi pieces</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS -->
+<section class="bonus-section section-wrap" id="bonus">
+  <div class="reveal" style="text-align:center;margin-bottom:0">
+    <div class="section-label" style="justify-content:center">Included Free</div>
+    <h2 class="section-title" style="text-align:center">🎁 Bonuses</h2>
+    <p class="section-desc" style="margin:0 auto;text-align:center">Every attendee gets these three bonuses — absolutely free with your ₹9 registration.</p>
+  </div>
+  <div class="bonus-grid reveal">
+    <div class="bonus-card">
+      <span class="bonus-emoji">🎨</span>
+      <div class="bonus-title">Make the Demo Article</div>
+      <p class="bonus-desc">You'll learn to recreate the exact piece shown in the webinar graphic, step by step.</p>
+    </div>
+    <div class="bonus-card">
+      <span class="bonus-emoji">📚</span>
+      <div class="bonus-title">All-Style Basics</div>
+      <p class="bonus-desc">Foundational knowledge across all five styles so you can start creating right after.</p>
+    </div>
+    <div class="bonus-card">
+      <span class="bonus-emoji">🛍️</span>
+      <div class="bonus-title">Materials & Vendors</div>
+      <p class="bonus-desc">Get a curated list of where to buy materials affordably — including vendor contacts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="price-section" id="join">
+  <div class="price-label reveal">Limited Time Offer</div>
+  <div class="price-box reveal">
+    <div class="price-original">Worth ₹999+</div>
+    <div class="price-amount"><sup>₹</sup>9</div>
+    <div class="price-seats">Only <strong>11 seats</strong> available</div>
+  </div>
+  <br>
+  <a href="https://wa.me/?text=I+want+to+join+the+Jewellery+Making+Webinar+for+Rs.9" class="price-cta reveal">
+    💬 Join WhatsApp Group
+  </a>
+  <div class="price-time reveal">
+    📅 <strong>Sunday at 3 PM</strong> &nbsp;·&nbsp; Live online webinar
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Prayer <span>Foundation</span></div>
+  <div>Jewellery Making Webinar · Sunday 3 PM · Only 11 Seats</div>
+  <div style="margin-top:0.5rem">© 2025 Prayer Foundation. All rights reserved.</div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/?text=I+want+to+join+the+Jewellery+Making+Webinar" class="wa-float" title="Join on WhatsApp">💬</a>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  document.querySelectorAll('.menu-link').forEach(l => l.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }));
+
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
